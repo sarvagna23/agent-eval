@@ -59,3 +59,19 @@ class RunTrace(BaseModel):
     output_tokens: int
     cost_usd: float
     latency_s: float
+
+class JudgeVerdict(BaseModel):
+    """The saved result of asking the LLM judge about one run."""
+    run_id: str
+    case_id: str
+    judge_model: str
+    rubric_hash: str  # which rubric text this verdict was made for
+    passed: bool
+    reason: str
+    input_tokens: int
+    output_tokens: int
+    cost_usd: float
+
+
+def rubric_hash(rubric: str) -> str:
+    return hashlib.sha256(rubric.encode()).hexdigest()[:12]

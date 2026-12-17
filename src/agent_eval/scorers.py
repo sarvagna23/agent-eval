@@ -1,7 +1,7 @@
 from pydantic import BaseModel
 
 from agent_eval.cases import EvalCase
-from agent_eval.models import RunTrace
+from agent_eval.models import JudgeVerdict, RunTrace, rubric_hash
 
 
 class Score(BaseModel):
@@ -81,7 +81,7 @@ def score_tool_calls(case: EvalCase, trace: RunTrace) -> Score:
 
 # ---------- Scorer 2: final answer (rules only for now) ----------
 
-def score_answer(case: EvalCase, trace: RunTrace) -> Score:
+def score_answer_rules(case: EvalCase, trace: RunTrace) -> Score:
     """Check the final answer against the case's rules. All checks ignore case."""
     # A run that was cut off or crashed has no trustworthy answer
     if trace.stop_reason != "end_turn":
@@ -106,6 +106,22 @@ def score_answer(case: EvalCase, trace: RunTrace) -> Score:
 
     return Score(name="answer", passed=not problems, detail="; ".join(problems))
 
+def score_answer(case: EvalCase, trace: RunTrace, verdict: JudgeVerdict | None = None) -> Score:
+    """Rules first. If they pass and the case has a rubric, the saved judge verdict decides."""
+    rules_score = score_answer_rules(case, trace)
+    if not rules_score.passed or case.judge_rubric is None:
+        return rules_score
+
+    # The verdict must exist and must be for the current rubric text
+    verdict_is_usable = verdict is not None and verdict.rubric_hash == rubric_hash(case.judge_rubric)
+    if not verdict_is_usable:
+        return Score(name="answer", passed=False,
+                     detail="judge verdict missing or stale (run: agent-eval judge)")
+
+    if verdict.passed:
+        return Score(name="answer", passed=True)
+    return Score(name="answer", passed=False, detail=f"judge: {verdict.reason}")
+
 
 # ---------- Scorer 3: step count ----------
 
@@ -122,9 +138,9 @@ def score_steps(case: EvalCase, trace: RunTrace) -> Score:
 
 # ---------- Put it together ----------
 
-def score_run(case: EvalCase, trace: RunTrace) -> RunScore:
+def score_run(case: EvalCase, trace: RunTrace, verdict: JudgeVerdict | None = None) -> RunScore:
     tool_score = score_tool_calls(case, trace)
-    answer_score = score_answer(case, trace)
+    answer_score = score_answer(case, trace, verdict)
     step_score = score_steps(case, trace)
 
     return RunScore(
@@ -141,14 +157,19 @@ def score_run(case: EvalCase, trace: RunTrace) -> RunScore:
     )
 
 
-def score_traces(cases: list[EvalCase], traces: list[RunTrace]) -> list[RunScore]:
-    """Score many traces. No API calls, so this is also the base of replay."""
+def score_traces(
+    cases: list[EvalCase],
+    traces: list[RunTrace],
+    verdicts: dict[str, JudgeVerdict] | None = None,
+) -> list[RunScore]:
+    """Score many traces. No API calls: judge verdicts are read from the saved ones."""
     cases_by_id = {case.id: case for case in cases}
+    verdicts = verdicts or {}
 
     scores = []
     for trace in traces:
         case = cases_by_id.get(trace.case_id)
         if case is None:
             raise KeyError(f"trace {trace.run_id} has unknown case id {trace.case_id!r}")
-        scores.append(score_run(case, trace))
+        scores.append(score_run(case, trace, verdicts.get(trace.run_id)))
     return scores

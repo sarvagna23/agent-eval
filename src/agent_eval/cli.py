@@ -6,8 +6,9 @@ import typer
 from agent_eval.cases import load_cases
 from agent_eval.models import AgentConfig, RunTrace
 from agent_eval.runner import run_suite
+from agent_eval.judge import JUDGE_MODEL, judge_traces
 from agent_eval.scorers import score_traces
-from agent_eval.trace_io import load_traces
+from agent_eval.trace_io import load_traces, load_verdicts
 
 app = typer.Typer(help="Agent evaluation and regression testing harness.")
 
@@ -50,7 +51,7 @@ def score(
 ):
     """Score saved traces. Makes no API calls."""
     case_list = load_cases(cases)
-    scores = score_traces(case_list, load_traces(traces))
+    scores = score_traces(case_list, load_traces(traces), load_verdicts(traces))
 
     for case in case_list:
         case_scores = [item for item in scores if item.case_id == case.id]
@@ -73,3 +74,25 @@ def score(
 
     total_passed = sum(1 for item in scores if item.passed)
     typer.echo(f"\noverall: {total_passed}/{len(scores)} runs passed")
+
+@app.command()
+def judge(
+    traces: Path = typer.Option(..., help="Folder of saved traces, for example traces/baseline"),
+    cases: Path = typer.Option(Path("cases/support.yaml"), help="YAML file with test cases"),
+    judge_model: str = typer.Option(JUDGE_MODEL, help="Model used as the judge"),
+):
+    """Run the LLM judge on traces that need it and save the verdicts."""
+    case_list = load_cases(cases)
+
+    def show_verdict(verdict):
+        label = "PASS" if verdict.passed else "FAIL"
+        typer.echo(f"{verdict.case_id:<22} {label}  {verdict.reason}")
+
+    client = anthropic.Anthropic()
+    new_verdicts = judge_traces(
+        client, case_list, load_traces(traces), traces,
+        existing=load_verdicts(traces), judge_model=judge_model, on_verdict=show_verdict,
+    )
+
+    judge_cost = sum(verdict.cost_usd for verdict in new_verdicts)
+    typer.echo(f"\n{len(new_verdicts)} new verdicts  judge cost=${judge_cost:.5f}")
