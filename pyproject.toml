@@ -2,7 +2,7 @@
 name = "agent-eval"
 version = "0.1.0"
 requires-python = ">=3.10"
-dependencies = ["anthropic", "pydantic", "pytest", "typer", "pyyaml"]
+dependencies = ["anthropic", "httpx", "pydantic", "pytest", "typer", "pyyaml"]
 
 [build-system]
 requires = ["setuptools>=61"]
