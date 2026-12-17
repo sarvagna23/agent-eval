@@ -1,5 +1,11 @@
-from agent_eval.tools import get_order, get_customer, search_kb
-
+from agent_eval.tools import (
+    TOOL_FUNCTIONS,
+    TOOL_SCHEMAS,
+    get_customer,
+    get_order,
+    run_tool,
+    search_kb,
+)
 
 def test_get_order_found():
     order = get_order("A100")
@@ -38,3 +44,25 @@ def test_search_kb_multiple_hits():
 
 def test_search_kb_no_match():
     assert search_kb("asdf") == {"results": []}
+
+def test_run_tool_known_tool():
+    result = run_tool("get_order", {"order_id": "A100"})
+    assert result["status"] == "shipped"
+
+
+def test_run_tool_unknown_tool():
+    assert run_tool("nope", {}) == {"error": "unknown_tool"}
+
+
+def test_run_tool_missing_arguments():
+    assert run_tool("get_order", {}) == {"error": "bad_arguments"}
+
+
+def test_run_tool_extra_arguments():
+    assert run_tool("get_order", {"order_id": "A100", "colour": "red"}) == {"error": "bad_arguments"}
+
+
+def test_every_schema_has_a_function():
+    # Catches typos between the schema name and the function registry
+    for schema in TOOL_SCHEMAS:
+        assert schema["name"] in TOOL_FUNCTIONS
