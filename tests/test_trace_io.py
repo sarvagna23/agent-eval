@@ -1,25 +1,6 @@
 from agent_eval.models import AgentConfig, RunTrace
 from agent_eval.trace_io import load_trace, load_traces, save_trace
-
-
-def make_trace(case_id="case-1", run_id="run1") -> RunTrace:
-    config = AgentConfig()
-    return RunTrace(
-        run_id=run_id,
-        case_id=case_id,
-        agent_version=config.version_id(),
-        config=config,
-        user_input="hello",
-        messages=[{"role": "user", "content": "hello"}],
-        steps=[],
-        final_answer="hi",
-        stop_reason="end_turn",
-        input_tokens=10,
-        output_tokens=5,
-        cost_usd=0.0001,
-        latency_s=0.5,
-    )
-
+from helpers import make_trace
 
 def test_save_then_load_round_trip(tmp_path):
     trace = make_trace()

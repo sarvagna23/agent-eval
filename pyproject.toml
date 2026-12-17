@@ -13,3 +13,5 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+[project.scripts]
+agent-eval = "agent_eval.cli:app"

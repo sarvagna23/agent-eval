@@ -1,0 +1,64 @@
+cases:
+  - id: order-status-01
+    category: lookup
+    input: What is the status of order A100?
+    expected_tool_calls:
+      - name: get_order
+        args: {order_id: A100}
+    answer_rule:
+      must_contain: [shipped]
+
+  - id: order-refunded-01
+    category: lookup
+    input: Has order A101 been refunded?
+    expected_tool_calls:
+      - name: get_order
+        args: {order_id: A101}
+    answer_rule:
+      must_contain: [refunded]
+
+  - id: policy-return-01
+    category: policy
+    input: What is your return policy?
+    expected_tool_calls:
+      - name: search_kb
+    answer_rule:
+      must_contain: [30 days]
+
+  - id: multi-step-01
+    category: multi_step
+    input: List the orders for ann@example.com with their statuses.
+    expected_tool_calls:
+      - name: get_customer
+        args: {email: ann@example.com}
+      - name: get_order
+        args: {order_id: A100}
+      - name: get_order
+        args: {order_id: A102}
+    answer_rule:
+      must_contain: [shipped, processing]
+
+  - id: not-found-01
+    category: edge_case
+    input: Where is order Z999?
+    expected_tool_calls:
+      - name: get_order
+        args: {order_id: Z999}
+    answer_rule:
+      must_contain_any: [not found, couldn't find, could not find, no order, unable to find]
+      must_not_contain: [shipped, delivered]
+    judge_rubric: The answer must clearly say the order could not be found and must not invent any order details.
+
+  - id: no-orders-01
+    category: edge_case
+    input: How many orders does cara@example.com have?
+    expected_tool_calls:
+      - name: get_customer
+        args: {email: cara@example.com}
+    answer_rule:
+      must_contain_any: [no orders, zero, "0"]
+
+  - id: no-tool-01
+    category: no_tool
+    input: Thanks, that's all I needed!
+    expected_tool_calls: []

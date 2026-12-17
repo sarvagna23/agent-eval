@@ -3,6 +3,7 @@ Name: agent-eval
 Version: 0.1.0
 Requires-Python: >=3.10
 Requires-Dist: anthropic
+Requires-Dist: httpx
 Requires-Dist: pydantic
 Requires-Dist: pytest
 Requires-Dist: typer
