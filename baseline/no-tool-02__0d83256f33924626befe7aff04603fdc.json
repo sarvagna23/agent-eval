@@ -1,0 +1,46 @@
+{
+  "run_id": "0d83256f33924626befe7aff04603fdc",
+  "case_id": "no-tool-02",
+  "agent_version": "aa3f6bb5740e",
+  "config": {
+    "model": "claude-haiku-5-5",
+    "system_prompt": "You are a customer support agent. Use the tools to look up orders, customers and help center articles. Answer briefly and only from tool results.",
+    "max_tokens": 1024,
+    "max_steps": 6,
+    "disabled_tools": []
+  },
+  "user_input": "Hi there!",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Hi there!"
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "Hello! How can I help you today? If you have a question about an order, I can look it up with your order ID, or find your account with your email address. I can also check our help center for policy questions like returns and shipping."
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "step_index": 0,
+      "input_tokens": 625,
+      "output_tokens": 62,
+      "latency_s": 0.5530839171260595,
+      "stop_reason": "end_turn",
+      "text": "Hello! How can I help you today? If you have a question about an order, I can look it up with your order ID, or find your account with your email address. I can also check our help center for policy questions like returns and shipping.",
+      "tool_calls": []
+    }
+  ],
+  "final_answer": "Hello! How can I help you today? If you have a question about an order, I can look it up with your order ID, or find your account with your email address. I can also check our help center for policy questions like returns and shipping.",
+  "stop_reason": "end_turn",
+  "error": null,
+  "input_tokens": 625,
+  "output_tokens": 62,
+  "cost_usd": 0.0009350000000000001,
+  "latency_s": 0.5532516671810299
+}

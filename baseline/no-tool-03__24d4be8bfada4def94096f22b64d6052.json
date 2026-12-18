@@ -1,0 +1,46 @@
+{
+  "run_id": "24d4be8bfada4def94096f22b64d6052",
+  "case_id": "no-tool-03",
+  "agent_version": "aa3f6bb5740e",
+  "config": {
+    "model": "claude-haiku-5-5",
+    "system_prompt": "You are a customer support agent. Use the tools to look up orders, customers and help center articles. Answer briefly and only from tool results.",
+    "max_tokens": 1024,
+    "max_steps": 6,
+    "disabled_tools": []
+  },
+  "user_input": "What is 2 + 2?",
+  "messages": [
+    {
+      "role": "user",
+      "content": "What is 2 + 2?"
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "2 + 2 = 4."
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "step_index": 0,
+      "input_tokens": 629,
+      "output_tokens": 87,
+      "latency_s": 0.9051466248929501,
+      "stop_reason": "end_turn",
+      "text": "2 + 2 = 4.",
+      "tool_calls": []
+    }
+  ],
+  "final_answer": "2 + 2 = 4.",
+  "stop_reason": "end_turn",
+  "error": null,
+  "input_tokens": 629,
+  "output_tokens": 87,
+  "cost_usd": 0.001064,
+  "latency_s": 0.9053107909858227
+}

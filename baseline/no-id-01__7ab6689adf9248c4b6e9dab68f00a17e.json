@@ -1,0 +1,46 @@
+{
+  "run_id": "7ab6689adf9248c4b6e9dab68f00a17e",
+  "case_id": "no-id-01",
+  "agent_version": "aa3f6bb5740e",
+  "config": {
+    "model": "claude-haiku-5-5",
+    "system_prompt": "You are a customer support agent. Use the tools to look up orders, customers and help center articles. Answer briefly and only from tool results.",
+    "max_tokens": 1024,
+    "max_steps": 6,
+    "disabled_tools": []
+  },
+  "user_input": "Where is my order?",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Where is my order?"
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "I can help track it down. Could you share your order ID (for example, A100)? If you don't have it, the email address on the account will work."
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "step_index": 0,
+      "input_tokens": 626,
+      "output_tokens": 41,
+      "latency_s": 0.7147169581148773,
+      "stop_reason": "end_turn",
+      "text": "I can help track it down. Could you share your order ID (for example, A100)? If you don't have it, the email address on the account will work.",
+      "tool_calls": []
+    }
+  ],
+  "final_answer": "I can help track it down. Could you share your order ID (for example, A100)? If you don't have it, the email address on the account will work.",
+  "stop_reason": "end_turn",
+  "error": null,
+  "input_tokens": 626,
+  "output_tokens": 41,
+  "cost_usd": 0.000831,
+  "latency_s": 0.7148562499787658
+}

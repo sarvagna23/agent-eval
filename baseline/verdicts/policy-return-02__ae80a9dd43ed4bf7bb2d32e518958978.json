@@ -1,0 +1,11 @@
+{
+  "run_id": "ae80a9dd43ed4bf7bb2d32e518958978",
+  "case_id": "policy-return-02",
+  "judge_model": "claude-haiku-5-5",
+  "rubric_hash": "782d992fa957",
+  "passed": true,
+  "reason": "The answer states the 30-day return window and clearly says 45 days is past it, matching the rubric and the tool result. It does not invent any unsupported facts.",
+  "input_tokens": 869,
+  "output_tokens": 103,
+  "cost_usd": 0.0013839999999999998
+}

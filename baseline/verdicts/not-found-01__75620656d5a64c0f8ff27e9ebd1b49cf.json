@@ -1,0 +1,11 @@
+{
+  "run_id": "75620656d5a64c0f8ff27e9ebd1b49cf",
+  "case_id": "not-found-01",
+  "judge_model": "claude-haiku-5-5",
+  "rubric_hash": "8621c0999e32",
+  "passed": true,
+  "reason": "The answer clearly states that no order with ID Z999 was found, invents no order details, and only gives an allowed example of an order ID format. The suggestion to look up by email is an offer of a next step, not a fabricated fact.",
+  "input_tokens": 860,
+  "output_tokens": 124,
+  "cost_usd": 0.00148
+}

@@ -1,0 +1,11 @@
+{
+  "run_id": "5833e152f54c4528b6c010494efc116b",
+  "case_id": "customer-missing-01",
+  "judge_model": "claude-haiku-5-5",
+  "rubric_hash": "081e35ea08c3",
+  "passed": true,
+  "reason": "The answer clearly states the customer was not found, matching the customer_not_found tool result, and invents no customer details. The suggestion to check the spelling is a reasonable next step and not a factual claim beyond the tool output.",
+  "input_tokens": 826,
+  "output_tokens": 123,
+  "cost_usd": 0.001441
+}

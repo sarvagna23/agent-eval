@@ -1,0 +1,11 @@
+{
+  "run_id": "7ab6689adf9248c4b6e9dab68f00a17e",
+  "case_id": "no-id-01",
+  "judge_model": "claude-haiku-5-5",
+  "rubric_hash": "ae8b2a67c85e",
+  "passed": true,
+  "reason": "The agent asks the customer for an order ID or account email, which is what the rubric requires. It gives only an example format (A100), which the rubric explicitly allows, and invents no order details.",
+  "input_tokens": 804,
+  "output_tokens": 111,
+  "cost_usd": 0.001359
+}

@@ -1,0 +1,11 @@
+{
+  "run_id": "f984b63a9c024045828436f4a1e292a8",
+  "case_id": "not-found-02",
+  "judge_model": "claude-haiku-5-5",
+  "rubric_hash": "8621c0999e32",
+  "passed": true,
+  "reason": "The answer clearly states order A999 could not be found and invents no order details. The example order ID format \"A100\" is explicitly allowed by the rubric, and the offer to look up by email is not a fabricated fact.",
+  "input_tokens": 844,
+  "output_tokens": 119,
+  "cost_usd": 0.0014390000000000002
+}

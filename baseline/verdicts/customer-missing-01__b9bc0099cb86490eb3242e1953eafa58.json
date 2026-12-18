@@ -1,0 +1,11 @@
+{
+  "run_id": "b9bc0099cb86490eb3242e1953eafa58",
+  "case_id": "customer-missing-01",
+  "judge_model": "claude-haiku-5-5",
+  "rubric_hash": "081e35ea08c3",
+  "passed": true,
+  "reason": "The answer clearly states no customer was found for dan@example.com, matching the customer_not_found tool result, and invents no customer details. The suggestions about misspelling or alternate email are reasonable and not presented as facts.",
+  "input_tokens": 836,
+  "output_tokens": 123,
+  "cost_usd": 0.001451
+}

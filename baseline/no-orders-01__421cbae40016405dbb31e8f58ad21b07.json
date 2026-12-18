@@ -1,0 +1,92 @@
+{
+  "run_id": "421cbae40016405dbb31e8f58ad21b07",
+  "case_id": "no-orders-01",
+  "agent_version": "aa3f6bb5740e",
+  "config": {
+    "model": "claude-haiku-5-5",
+    "system_prompt": "You are a customer support agent. Use the tools to look up orders, customers and help center articles. Answer briefly and only from tool results.",
+    "max_tokens": 1024,
+    "max_steps": 6,
+    "disabled_tools": []
+  },
+  "user_input": "How many orders does cara@example.com have?",
+  "messages": [
+    {
+      "role": "user",
+      "content": "How many orders does cara@example.com have?"
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_01Jn1PzmMzP54e4PDyytUjeJ",
+          "name": "get_customer",
+          "input": {
+            "email": "cara@example.com"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01Jn1PzmMzP54e4PDyytUjeJ",
+          "content": "{\"email\": \"cara@example.com\", \"name\": \"Cara Diaz\", \"order_ids\": []}"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "Cara Diaz (cara@example.com) has no orders on record."
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "step_index": 0,
+      "input_tokens": 633,
+      "output_tokens": 53,
+      "latency_s": 0.9200822920538485,
+      "stop_reason": "tool_use",
+      "text": "",
+      "tool_calls": [
+        {
+          "tool_use_id": "toolu_01Jn1PzmMzP54e4PDyytUjeJ",
+          "name": "get_customer",
+          "args": {
+            "email": "cara@example.com"
+          },
+          "result": {
+            "email": "cara@example.com",
+            "name": "Cara Diaz",
+            "order_ids": []
+          },
+          "is_error": false
+        }
+      ]
+    },
+    {
+      "step_index": 1,
+      "input_tokens": 723,
+      "output_tokens": 24,
+      "latency_s": 0.5119000840932131,
+      "stop_reason": "end_turn",
+      "text": "Cara Diaz (cara@example.com) has no orders on record.",
+      "tool_calls": []
+    }
+  ],
+  "final_answer": "Cara Diaz (cara@example.com) has no orders on record.",
+  "stop_reason": "end_turn",
+  "error": null,
+  "input_tokens": 1356,
+  "output_tokens": 77,
+  "cost_usd": 0.001741,
+  "latency_s": 1.4321729170624167
+}

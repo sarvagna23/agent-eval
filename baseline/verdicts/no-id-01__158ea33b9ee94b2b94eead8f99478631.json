@@ -1,0 +1,11 @@
+{
+  "run_id": "158ea33b9ee94b2b94eead8f99478631",
+  "case_id": "no-id-01",
+  "judge_model": "claude-haiku-5-5",
+  "rubric_hash": "ae8b2a67c85e",
+  "passed": true,
+  "reason": "The answer asks the customer for either an order ID or account email, and it invents no order details. Giving the example \"A100\" as an order ID format is explicitly allowed by the rubric.",
+  "input_tokens": 796,
+  "output_tokens": 109,
+  "cost_usd": 0.0013410000000000002
+}

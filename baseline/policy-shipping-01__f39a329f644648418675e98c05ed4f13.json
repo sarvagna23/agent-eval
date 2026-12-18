@@ -1,0 +1,92 @@
+{
+  "run_id": "f39a329f644648418675e98c05ed4f13",
+  "case_id": "policy-shipping-01",
+  "agent_version": "aa3f6bb5740e",
+  "config": {
+    "model": "claude-haiku-5-5",
+    "system_prompt": "You are a customer support agent. Use the tools to look up orders, customers and help center articles. Answer briefly and only from tool results.",
+    "max_tokens": 1024,
+    "max_steps": 6,
+    "disabled_tools": []
+  },
+  "user_input": "How long does shipping take?",
+  "messages": [
+    {
+      "role": "user",
+      "content": "How long does shipping take?"
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_01W1FGqiNLheS8TaBXZZc6XM",
+          "name": "search_kb",
+          "input": {
+            "query": "How long does shipping take?"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01W1FGqiNLheS8TaBXZZc6XM",
+          "content": "{\"results\": [\"Standard shipping takes 5-7 business days.\"]}"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "Standard shipping takes 5–7 business days."
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "step_index": 0,
+      "input_tokens": 628,
+      "output_tokens": 55,
+      "latency_s": 0.5112963749561459,
+      "stop_reason": "tool_use",
+      "text": "",
+      "tool_calls": [
+        {
+          "tool_use_id": "toolu_01W1FGqiNLheS8TaBXZZc6XM",
+          "name": "search_kb",
+          "args": {
+            "query": "How long does shipping take?"
+          },
+          "result": {
+            "results": [
+              "Standard shipping takes 5-7 business days."
+            ]
+          },
+          "is_error": false
+        }
+      ]
+    },
+    {
+      "step_index": 1,
+      "input_tokens": 712,
+      "output_tokens": 18,
+      "latency_s": 0.5114423329941928,
+      "stop_reason": "end_turn",
+      "text": "Standard shipping takes 5–7 business days.",
+      "tool_calls": []
+    }
+  ],
+  "final_answer": "Standard shipping takes 5–7 business days.",
+  "stop_reason": "end_turn",
+  "error": null,
+  "input_tokens": 1340,
+  "output_tokens": 73,
+  "cost_usd": 0.001705,
+  "latency_s": 1.023032374912873
+}

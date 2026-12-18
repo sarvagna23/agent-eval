@@ -1,0 +1,90 @@
+{
+  "run_id": "b9bc0099cb86490eb3242e1953eafa58",
+  "case_id": "customer-missing-01",
+  "agent_version": "aa3f6bb5740e",
+  "config": {
+    "model": "claude-haiku-5-5",
+    "system_prompt": "You are a customer support agent. Use the tools to look up orders, customers and help center articles. Answer briefly and only from tool results.",
+    "max_tokens": 1024,
+    "max_steps": 6,
+    "disabled_tools": []
+  },
+  "user_input": "Look up the customer dan@example.com.",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Look up the customer dan@example.com."
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_01V1Af8FcGoR8ywmVaXhARUv",
+          "name": "get_customer",
+          "input": {
+            "email": "dan@example.com"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01V1Af8FcGoR8ywmVaXhARUv",
+          "content": "{\"error\": \"customer_not_found\"}"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "I couldn't find a customer with the email dan@example.com. It may be misspelled, or the account may be under a different email. If you have another email address or an order ID, I can try looking it up that way."
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "step_index": 0,
+      "input_tokens": 633,
+      "output_tokens": 53,
+      "latency_s": 0.5450585829094052,
+      "stop_reason": "tool_use",
+      "text": "",
+      "tool_calls": [
+        {
+          "tool_use_id": "toolu_01V1Af8FcGoR8ywmVaXhARUv",
+          "name": "get_customer",
+          "args": {
+            "email": "dan@example.com"
+          },
+          "result": {
+            "error": "customer_not_found"
+          },
+          "is_error": true
+        }
+      ]
+    },
+    {
+      "step_index": 1,
+      "input_tokens": 704,
+      "output_tokens": 61,
+      "latency_s": 0.661017500096932,
+      "stop_reason": "end_turn",
+      "text": "I couldn't find a customer with the email dan@example.com. It may be misspelled, or the account may be under a different email. If you have another email address or an order ID, I can try looking it up that way.",
+      "tool_calls": []
+    }
+  ],
+  "final_answer": "I couldn't find a customer with the email dan@example.com. It may be misspelled, or the account may be under a different email. If you have another email address or an order ID, I can try looking it up that way.",
+  "stop_reason": "end_turn",
+  "error": null,
+  "input_tokens": 1337,
+  "output_tokens": 114,
+  "cost_usd": 0.001907,
+  "latency_s": 1.2063316251151264
+}

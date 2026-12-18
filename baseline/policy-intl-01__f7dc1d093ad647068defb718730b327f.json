@@ -1,0 +1,93 @@
+{
+  "run_id": "f7dc1d093ad647068defb718730b327f",
+  "case_id": "policy-intl-01",
+  "agent_version": "aa3f6bb5740e",
+  "config": {
+    "model": "claude-haiku-5-5",
+    "system_prompt": "You are a customer support agent. Use the tools to look up orders, customers and help center articles. Answer briefly and only from tool results.",
+    "max_tokens": 1024,
+    "max_steps": 6,
+    "disabled_tools": []
+  },
+  "user_input": "Do you offer international shipping?",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Do you offer international shipping?"
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_01956fUfpqGGN4PFsXvCWyLP",
+          "name": "search_kb",
+          "input": {
+            "query": "Do you offer international shipping?"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01956fUfpqGGN4PFsXvCWyLP",
+          "content": "{\"results\": [\"Standard shipping takes 5-7 business days.\", \"We ship to most countries. Fees and delivery times vary by destination.\"]}"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "Yes, we ship to most countries. Fees and delivery times vary by destination. Standard shipping within the domestic area takes 5–7 business days."
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "step_index": 0,
+      "input_tokens": 630,
+      "output_tokens": 57,
+      "latency_s": 0.5108793340623379,
+      "stop_reason": "tool_use",
+      "text": "",
+      "tool_calls": [
+        {
+          "tool_use_id": "toolu_01956fUfpqGGN4PFsXvCWyLP",
+          "name": "search_kb",
+          "args": {
+            "query": "Do you offer international shipping?"
+          },
+          "result": {
+            "results": [
+              "Standard shipping takes 5-7 business days.",
+              "We ship to most countries. Fees and delivery times vary by destination."
+            ]
+          },
+          "is_error": false
+        }
+      ]
+    },
+    {
+      "step_index": 1,
+      "input_tokens": 740,
+      "output_tokens": 50,
+      "latency_s": 0.6134746251627803,
+      "stop_reason": "end_turn",
+      "text": "Yes, we ship to most countries. Fees and delivery times vary by destination. Standard shipping within the domestic area takes 5–7 business days.",
+      "tool_calls": []
+    }
+  ],
+  "final_answer": "Yes, we ship to most countries. Fees and delivery times vary by destination. Standard shipping within the domestic area takes 5–7 business days.",
+  "stop_reason": "end_turn",
+  "error": null,
+  "input_tokens": 1370,
+  "output_tokens": 107,
+  "cost_usd": 0.001905,
+  "latency_s": 1.1246090000495315
+}

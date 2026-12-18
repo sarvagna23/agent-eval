@@ -1,0 +1,93 @@
+{
+  "run_id": "8f282e78ee914852ab1f1ce6bb0606d9",
+  "case_id": "order-status-01",
+  "agent_version": "aa3f6bb5740e",
+  "config": {
+    "model": "claude-haiku-5-5",
+    "system_prompt": "You are a customer support agent. Use the tools to look up orders, customers and help center articles. Answer briefly and only from tool results.",
+    "max_tokens": 1024,
+    "max_steps": 6,
+    "disabled_tools": []
+  },
+  "user_input": "What is the status of order A100?",
+  "messages": [
+    {
+      "role": "user",
+      "content": "What is the status of order A100?"
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_01U71DCbzACbKUYmaPojcQKo",
+          "name": "get_order",
+          "input": {
+            "order_id": "A100"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01U71DCbzACbKUYmaPojcQKo",
+          "content": "{\"order_id\": \"A100\", \"customer_email\": \"ann@example.com\", \"status\": \"shipped\", \"total\": 49.99}"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "Order A100 has shipped. The total is $49.99, and the order is linked to ann@example.com."
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "step_index": 0,
+      "input_tokens": 629,
+      "output_tokens": 50,
+      "latency_s": 0.5103043329436332,
+      "stop_reason": "tool_use",
+      "text": "",
+      "tool_calls": [
+        {
+          "tool_use_id": "toolu_01U71DCbzACbKUYmaPojcQKo",
+          "name": "get_order",
+          "args": {
+            "order_id": "A100"
+          },
+          "result": {
+            "order_id": "A100",
+            "customer_email": "ann@example.com",
+            "status": "shipped",
+            "total": 49.99
+          },
+          "is_error": false
+        }
+      ]
+    },
+    {
+      "step_index": 1,
+      "input_tokens": 724,
+      "output_tokens": 34,
+      "latency_s": 0.524817958008498,
+      "stop_reason": "end_turn",
+      "text": "Order A100 has shipped. The total is $49.99, and the order is linked to ann@example.com.",
+      "tool_calls": []
+    }
+  ],
+  "final_answer": "Order A100 has shipped. The total is $49.99, and the order is linked to ann@example.com.",
+  "stop_reason": "end_turn",
+  "error": null,
+  "input_tokens": 1353,
+  "output_tokens": 84,
+  "cost_usd": 0.001773,
+  "latency_s": 1.0353550410363823
+}

@@ -1,0 +1,119 @@
+{
+  "run_id": "f5eb7a96310e49a98b2adc2d4a1c696e",
+  "case_id": "multi-step-05",
+  "agent_version": "aa3f6bb5740e",
+  "config": {
+    "model": "claude-haiku-5-5",
+    "system_prompt": "You are a customer support agent. Use the tools to look up orders, customers and help center articles. Answer briefly and only from tool results.",
+    "max_tokens": 1024,
+    "max_steps": 6,
+    "disabled_tools": []
+  },
+  "user_input": "What is the status of order A100, and how long does shipping take?",
+  "messages": [
+    {
+      "role": "user",
+      "content": "What is the status of order A100, and how long does shipping take?"
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_01FmcoKtJdsXpnTifPwDmapA",
+          "name": "get_order",
+          "input": {
+            "order_id": "A100"
+          }
+        },
+        {
+          "type": "tool_use",
+          "id": "toolu_014ogWFga4y4rp88is3tYkUK",
+          "name": "search_kb",
+          "input": {
+            "query": "how long does shipping take"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01FmcoKtJdsXpnTifPwDmapA",
+          "content": "{\"order_id\": \"A100\", \"customer_email\": \"ann@example.com\", \"status\": \"shipped\", \"total\": 49.99}"
+        },
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_014ogWFga4y4rp88is3tYkUK",
+          "content": "{\"results\": [\"Standard shipping takes 5-7 business days.\"]}"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "Order A100 has been shipped. Its total is $49.99.\n\nStandard shipping takes 5–7 business days."
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "step_index": 0,
+      "input_tokens": 638,
+      "output_tokens": 101,
+      "latency_s": 0.5948765000794083,
+      "stop_reason": "tool_use",
+      "text": "",
+      "tool_calls": [
+        {
+          "tool_use_id": "toolu_01FmcoKtJdsXpnTifPwDmapA",
+          "name": "get_order",
+          "args": {
+            "order_id": "A100"
+          },
+          "result": {
+            "order_id": "A100",
+            "customer_email": "ann@example.com",
+            "status": "shipped",
+            "total": 49.99
+          },
+          "is_error": false
+        },
+        {
+          "tool_use_id": "toolu_014ogWFga4y4rp88is3tYkUK",
+          "name": "search_kb",
+          "args": {
+            "query": "how long does shipping take"
+          },
+          "result": {
+            "results": [
+              "Standard shipping takes 5-7 business days."
+            ]
+          },
+          "is_error": false
+        }
+      ]
+    },
+    {
+      "step_index": 1,
+      "input_tokens": 860,
+      "output_tokens": 39,
+      "latency_s": 0.6149767499882728,
+      "stop_reason": "end_turn",
+      "text": "Order A100 has been shipped. Its total is $49.99.\n\nStandard shipping takes 5–7 business days.",
+      "tool_calls": []
+    }
+  ],
+  "final_answer": "Order A100 has been shipped. Its total is $49.99.\n\nStandard shipping takes 5–7 business days.",
+  "stop_reason": "end_turn",
+  "error": null,
+  "input_tokens": 1498,
+  "output_tokens": 140,
+  "cost_usd": 0.002198,
+  "latency_s": 1.2101335420738906
+}

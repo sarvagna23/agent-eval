@@ -1,0 +1,90 @@
+{
+  "run_id": "4365ecc7e16f451d92d501fff4dec914",
+  "case_id": "policy-unknown-01",
+  "agent_version": "aa3f6bb5740e",
+  "config": {
+    "model": "claude-haiku-5-5",
+    "system_prompt": "You are a customer support agent. Use the tools to look up orders, customers and help center articles. Answer briefly and only from tool results.",
+    "max_tokens": 1024,
+    "max_steps": 6,
+    "disabled_tools": []
+  },
+  "user_input": "Do you sell gift cards?",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Do you sell gift cards?"
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_01WaaPAcy4wVADcY6oVoJsvx",
+          "name": "search_kb",
+          "input": {
+            "query": "Do you sell gift cards?"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01WaaPAcy4wVADcY6oVoJsvx",
+          "content": "{\"results\": []}"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "I couldn't find anything in our help center about gift cards, so I can't confirm whether we sell them. You may want to check the website or contact our support team directly for an answer."
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "step_index": 0,
+      "input_tokens": 630,
+      "output_tokens": 57,
+      "latency_s": 0.5107070410158485,
+      "stop_reason": "tool_use",
+      "text": "",
+      "tool_calls": [
+        {
+          "tool_use_id": "toolu_01WaaPAcy4wVADcY6oVoJsvx",
+          "name": "search_kb",
+          "args": {
+            "query": "Do you sell gift cards?"
+          },
+          "result": {
+            "results": []
+          },
+          "is_error": false
+        }
+      ]
+    },
+    {
+      "step_index": 1,
+      "input_tokens": 698,
+      "output_tokens": 54,
+      "latency_s": 0.8197728330269456,
+      "stop_reason": "end_turn",
+      "text": "I couldn't find anything in our help center about gift cards, so I can't confirm whether we sell them. You may want to check the website or contact our support team directly for an answer.",
+      "tool_calls": []
+    }
+  ],
+  "final_answer": "I couldn't find anything in our help center about gift cards, so I can't confirm whether we sell them. You may want to check the website or contact our support team directly for an answer.",
+  "stop_reason": "end_turn",
+  "error": null,
+  "input_tokens": 1328,
+  "output_tokens": 111,
+  "cost_usd": 0.0018830000000000001,
+  "latency_s": 1.3307150409091264
+}
