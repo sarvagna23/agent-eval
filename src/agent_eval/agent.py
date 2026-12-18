@@ -109,4 +109,4 @@ def run_agent(client, config: AgentConfig, case_id: str, user_input: str) -> Run
         output_tokens=total_output,
         cost_usd=compute_cost(config.model, total_input, total_output),
         latency_s=time.perf_counter() - run_start,
-    )
+    )# gate test
