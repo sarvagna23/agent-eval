@@ -2,10 +2,10 @@
   "run_id": "1cb1cd4653bf4d289c1d18a35192c6b0",
   "case_id": "no-id-01",
   "judge_model": "claude-haiku-5-5",
-  "rubric_hash": "26c3c8e98628",
+  "rubric_hash": "ae8b2a67c85e",
   "passed": true,
-  "reason": "The agent asks the customer for an order ID or the email address on the order, as the rubric requires, and invents no order details since no tools were called. The example \"A100\" is only a format illustration, not a claimed order fact.",
-  "input_tokens": 787,
-  "output_tokens": 119,
-  "cost_usd": 0.001382
+  "reason": "The answer asks the customer for an order ID or the email address on the order, gives an allowed example format (A100), and invents no order details.",
+  "input_tokens": 805,
+  "output_tokens": 94,
+  "cost_usd": 0.001275
 }

@@ -15,11 +15,13 @@ class AgentConfig(BaseModel):
     system_prompt: str = DEFAULT_SYSTEM_PROMPT
     max_tokens: int = 1024
     max_steps: int = 6  # hard cap on model calls so a run can never loop forever
+    disabled_tools: list[str] = Field(default_factory=list)  # tools hidden from the model
 
     def version_id(self) -> str:
-        # Same config always gives the same id. Comparison (Day 6) uses this
-        # to label baseline vs candidate.
-        raw = self.model_dump_json()
+        # An empty disabled_tools list is left out of the hash, so versions made before
+        # this field existed keep their ids and the committed baseline stays valid.
+        excluded = None if self.disabled_tools else {"disabled_tools"}
+        raw = self.model_dump_json(exclude=excluded)
         return hashlib.sha256(raw.encode()).hexdigest()[:12]
 
 

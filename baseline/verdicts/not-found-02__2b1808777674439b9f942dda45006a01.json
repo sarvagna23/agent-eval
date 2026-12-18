@@ -2,10 +2,10 @@
   "run_id": "2b1808777674439b9f942dda45006a01",
   "case_id": "not-found-02",
   "judge_model": "claude-haiku-5-5",
-  "rubric_hash": "9cc3119a72a5",
+  "rubric_hash": "8621c0999e32",
   "passed": true,
-  "reason": "The answer clearly states order A999 could not be found and invents no order details. The suggestions about checking for typos, the example ID format, and looking up by email are generic guidance rather than factual claims contradicted by the tool result, so the rubric is satisfied.",
-  "input_tokens": 828,
-  "output_tokens": 134,
-  "cost_usd": 0.001498
+  "reason": "The answer clearly states order A999 could not be found and invents no order details. The example order ID \"A100\" is allowed by the rubric, and the suggestion to check for typos and look up by email is not a factual claim the tool results contradict.",
+  "input_tokens": 846,
+  "output_tokens": 126,
+  "cost_usd": 0.0014759999999999999
 }

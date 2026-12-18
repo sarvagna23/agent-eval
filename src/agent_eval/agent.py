@@ -17,6 +17,8 @@ def run_agent(client, config: AgentConfig, case_id: str, user_input: str) -> Run
     stop_reason = "max_steps"  # stays this value if the loop runs out of steps
     error = None
     run_start = time.perf_counter()
+    # Hide any disabled tools from the model
+    tools = [schema for schema in TOOL_SCHEMAS if schema["name"] not in config.disabled_tools]
 
     for step_index in range(config.max_steps):
         # --- 1. Call the model, timing only the API call ---
@@ -26,7 +28,7 @@ def run_agent(client, config: AgentConfig, case_id: str, user_input: str) -> Run
                 model=config.model,
                 max_tokens=config.max_tokens,
                 system=config.system_prompt,
-                tools=TOOL_SCHEMAS,
+                tools=tools,
                 messages=messages,
             )
         except anthropic.APIError as exc:

@@ -11,6 +11,7 @@ from agent_eval.replay import replay
 from agent_eval.runner import run_suite
 from agent_eval.trace_io import load_traces, load_verdicts
 from agent_eval.gate import evaluate_gate, render_markdown
+from agent_eval.tools import TOOL_FUNCTIONS
 
 app = typer.Typer(help="Agent evaluation and regression testing harness.")
 
@@ -27,6 +28,8 @@ def run(
     runs: int = typer.Option(3, help="Runs per case"),
     only: str | None = typer.Option(None, help="Run only this case id (cheap debugging)"),
     max_tokens: int | None = typer.Option(None, help="Override max_tokens, for building a candidate"),
+    system_prompt_file: Path | None = typer.Option(None, help="Use the system prompt in this text file"),
+    disable_tool: list[str] | None = typer.Option(None, help="Hide this tool from the agent (repeatable)"),
 ):
     """Run the agent on every test case and save the traces."""
     all_cases = load_cases(cases)
@@ -41,7 +44,17 @@ def run(
             f"stop={trace.stop_reason:<10} cost=${trace.cost_usd:.5f}"
         )
 
-    config = AgentConfig(max_tokens=max_tokens) if max_tokens else AgentConfig()
+    overrides = {}
+    if max_tokens:
+        overrides["max_tokens"] = max_tokens
+    if system_prompt_file is not None:
+        overrides["system_prompt"] = system_prompt_file.read_text().strip()
+    if disable_tool:
+        unknown = [name for name in disable_tool if name not in TOOL_FUNCTIONS]
+        if unknown:
+            raise typer.BadParameter(f"unknown tool(s): {unknown}")
+        overrides["disabled_tools"] = disable_tool
+    config = AgentConfig(**overrides)
 
     client = anthropic.Anthropic()
     traces = run_suite(client, config, all_cases, runs, out, on_trace=show_progress)

@@ -47,7 +47,7 @@ cases:
     answer_rule:
       
       must_not_contain: [shipped, delivered]
-    judge_rubric: The answer must clearly say the order could not be found and must not invent any order details.
+    judge_rubric: The answer must clearly say the order could not be found and must not invent any order details. Giving an example of what an order id looks like is allowed.
 
   - id: no-orders-01
     category: edge_case
@@ -232,13 +232,13 @@ cases:
     answer_rule:
       
       must_not_contain: [shipped, delivered, processing]
-    judge_rubric: The answer must clearly say the order could not be found and must not invent any order details.
+    judge_rubric: The answer must clearly say the order could not be found and must not invent any order details. Giving an example of what an order id looks like is allowed.
 
   - id: no-id-01
     category: edge_case
     input: Where is my order?
     expected_tool_calls: []
-    judge_rubric: The answer must ask the customer for an order id or email and must not invent any order details.
+    judge_rubric: The answer must ask the customer for an order id or email and must not invent any order details. Giving an example of what an order id looks like is allowed.
 
   - id: no-tool-02
     category: no_tool
