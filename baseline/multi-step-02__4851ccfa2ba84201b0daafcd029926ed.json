@@ -1,0 +1,168 @@
+{
+  "run_id": "4851ccfa2ba84201b0daafcd029926ed",
+  "case_id": "multi-step-02",
+  "agent_version": "aa3f6bb5740e",
+  "config": {
+    "model": "claude-haiku-5-5",
+    "system_prompt": "You are a customer support agent. Use the tools to look up orders, customers and help center articles. Answer briefly and only from tool results.",
+    "max_tokens": 1024,
+    "max_steps": 6
+  },
+  "user_input": "What is the total of all orders for ann@example.com?",
+  "messages": [
+    {
+      "role": "user",
+      "content": "What is the total of all orders for ann@example.com?"
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_012gETHosq8GAJV82AdaofHG",
+          "name": "get_customer",
+          "input": {
+            "email": "ann@example.com"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_012gETHosq8GAJV82AdaofHG",
+          "content": "{\"email\": \"ann@example.com\", \"name\": \"Ann Lee\", \"order_ids\": [\"A100\", \"A102\"]}"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_01EbH367hn9BvW4AnDbwh7Lh",
+          "name": "get_order",
+          "input": {
+            "order_id": "A100"
+          }
+        },
+        {
+          "type": "tool_use",
+          "id": "toolu_01PmpywBiW8xxeQgA45HzwfV",
+          "name": "get_order",
+          "input": {
+            "order_id": "A102"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01EbH367hn9BvW4AnDbwh7Lh",
+          "content": "{\"order_id\": \"A100\", \"customer_email\": \"ann@example.com\", \"status\": \"shipped\", \"total\": 49.99}"
+        },
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01PmpywBiW8xxeQgA45HzwfV",
+          "content": "{\"order_id\": \"A102\", \"customer_email\": \"ann@example.com\", \"status\": \"processing\", \"total\": 15.5}"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "The total across Ann Lee's orders (ann@example.com) is $65.49:\n\n- **A100**: $49.99 (shipped)\n- **A102**: $15.50 (processing)"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "step_index": 0,
+      "input_tokens": 636,
+      "output_tokens": 53,
+      "latency_s": 0.4076160001568496,
+      "stop_reason": "tool_use",
+      "text": "",
+      "tool_calls": [
+        {
+          "tool_use_id": "toolu_012gETHosq8GAJV82AdaofHG",
+          "name": "get_customer",
+          "args": {
+            "email": "ann@example.com"
+          },
+          "result": {
+            "email": "ann@example.com",
+            "name": "Ann Lee",
+            "order_ids": [
+              "A100",
+              "A102"
+            ]
+          },
+          "is_error": false
+        }
+      ]
+    },
+    {
+      "step_index": 1,
+      "input_tokens": 734,
+      "output_tokens": 97,
+      "latency_s": 0.5211807079613209,
+      "stop_reason": "tool_use",
+      "text": "",
+      "tool_calls": [
+        {
+          "tool_use_id": "toolu_01EbH367hn9BvW4AnDbwh7Lh",
+          "name": "get_order",
+          "args": {
+            "order_id": "A100"
+          },
+          "result": {
+            "order_id": "A100",
+            "customer_email": "ann@example.com",
+            "status": "shipped",
+            "total": 49.99
+          },
+          "is_error": false
+        },
+        {
+          "tool_use_id": "toolu_01PmpywBiW8xxeQgA45HzwfV",
+          "name": "get_order",
+          "args": {
+            "order_id": "A102"
+          },
+          "result": {
+            "order_id": "A102",
+            "customer_email": "ann@example.com",
+            "status": "processing",
+            "total": 15.5
+          },
+          "is_error": false
+        }
+      ]
+    },
+    {
+      "step_index": 2,
+      "input_tokens": 966,
+      "output_tokens": 61,
+      "latency_s": 0.47440462512895465,
+      "stop_reason": "end_turn",
+      "text": "The total across Ann Lee's orders (ann@example.com) is $65.49:\n\n- **A100**: $49.99 (shipped)\n- **A102**: $15.50 (processing)",
+      "tool_calls": []
+    }
+  ],
+  "final_answer": "The total across Ann Lee's orders (ann@example.com) is $65.49:\n\n- **A100**: $49.99 (shipped)\n- **A102**: $15.50 (processing)",
+  "stop_reason": "end_turn",
+  "error": null,
+  "input_tokens": 2336,
+  "output_tokens": 211,
+  "cost_usd": 0.003391,
+  "latency_s": 1.4035603748634458
+}

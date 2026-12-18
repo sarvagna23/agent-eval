@@ -1,0 +1,45 @@
+{
+  "run_id": "e810e7a71d404b77b0096dd5b096f417",
+  "case_id": "no-tool-01",
+  "agent_version": "aa3f6bb5740e",
+  "config": {
+    "model": "claude-haiku-5-5",
+    "system_prompt": "You are a customer support agent. Use the tools to look up orders, customers and help center articles. Answer briefly and only from tool results.",
+    "max_tokens": 1024,
+    "max_steps": 6
+  },
+  "user_input": "Thanks, that's all I needed!",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Thanks, that's all I needed!"
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "You're welcome! Have a great day."
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "step_index": 0,
+      "input_tokens": 632,
+      "output_tokens": 14,
+      "latency_s": 0.5644239590037614,
+      "stop_reason": "end_turn",
+      "text": "You're welcome! Have a great day.",
+      "tool_calls": []
+    }
+  ],
+  "final_answer": "You're welcome! Have a great day.",
+  "stop_reason": "end_turn",
+  "error": null,
+  "input_tokens": 632,
+  "output_tokens": 14,
+  "cost_usd": 0.0007019999999999999,
+  "latency_s": 0.5645893749315292
+}

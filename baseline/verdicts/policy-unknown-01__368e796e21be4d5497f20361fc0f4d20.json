@@ -1,0 +1,11 @@
+{
+  "run_id": "368e796e21be4d5497f20361fc0f4d20",
+  "case_id": "policy-unknown-01",
+  "judge_model": "claude-haiku-5-5",
+  "rubric_hash": "3e3324d44d3c",
+  "passed": true,
+  "reason": "The answer does not claim gift cards are or aren't sold; it states the help center had no information on gift cards and directs the customer to support. This matches the rubric and is supported by the empty search result.",
+  "input_tokens": 829,
+  "output_tokens": 113,
+  "cost_usd": 0.0013939999999999998
+}

@@ -1,0 +1,140 @@
+{
+  "run_id": "79f26cf69d554d328596d51f9856595d",
+  "case_id": "multi-step-03",
+  "agent_version": "aa3f6bb5740e",
+  "config": {
+    "model": "claude-haiku-5-5",
+    "system_prompt": "You are a customer support agent. Use the tools to look up orders, customers and help center articles. Answer briefly and only from tool results.",
+    "max_tokens": 1024,
+    "max_steps": 6
+  },
+  "user_input": "Has the order for bob@example.com been refunded?",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Has the order for bob@example.com been refunded?"
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_01UdjABsUxjTtrGdHSjkmCFA",
+          "name": "get_customer",
+          "input": {
+            "email": "bob@example.com"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01UdjABsUxjTtrGdHSjkmCFA",
+          "content": "{\"email\": \"bob@example.com\", \"name\": \"Bob Ray\", \"order_ids\": [\"A101\"]}"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_01Trx8H2CwA8jubMcjBZDAQW",
+          "name": "get_order",
+          "input": {
+            "order_id": "A101"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01Trx8H2CwA8jubMcjBZDAQW",
+          "content": "{\"order_id\": \"A101\", \"customer_email\": \"bob@example.com\", \"status\": \"refunded\", \"total\": 20.0}"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "Yes. Bob Ray's order A101 (total $20.00) has a status of \"refunded.\""
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "step_index": 0,
+      "input_tokens": 636,
+      "output_tokens": 103,
+      "latency_s": 0.8176638339646161,
+      "stop_reason": "tool_use",
+      "text": "",
+      "tool_calls": [
+        {
+          "tool_use_id": "toolu_01UdjABsUxjTtrGdHSjkmCFA",
+          "name": "get_customer",
+          "args": {
+            "email": "bob@example.com"
+          },
+          "result": {
+            "email": "bob@example.com",
+            "name": "Bob Ray",
+            "order_ids": [
+              "A101"
+            ]
+          },
+          "is_error": false
+        }
+      ]
+    },
+    {
+      "step_index": 1,
+      "input_tokens": 730,
+      "output_tokens": 50,
+      "latency_s": 0.511120832990855,
+      "stop_reason": "tool_use",
+      "text": "",
+      "tool_calls": [
+        {
+          "tool_use_id": "toolu_01Trx8H2CwA8jubMcjBZDAQW",
+          "name": "get_order",
+          "args": {
+            "order_id": "A101"
+          },
+          "result": {
+            "order_id": "A101",
+            "customer_email": "bob@example.com",
+            "status": "refunded",
+            "total": 20.0
+          },
+          "is_error": false
+        }
+      ]
+    },
+    {
+      "step_index": 2,
+      "input_tokens": 825,
+      "output_tokens": 33,
+      "latency_s": 0.6164807921741158,
+      "stop_reason": "end_turn",
+      "text": "Yes. Bob Ray's order A101 (total $20.00) has a status of \"refunded.\"",
+      "tool_calls": []
+    }
+  ],
+  "final_answer": "Yes. Bob Ray's order A101 (total $20.00) has a status of \"refunded.\"",
+  "stop_reason": "end_turn",
+  "error": null,
+  "input_tokens": 2191,
+  "output_tokens": 186,
+  "cost_usd": 0.0031209999999999996,
+  "latency_s": 1.9456393329892308
+}

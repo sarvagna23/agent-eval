@@ -1,0 +1,11 @@
+{
+  "run_id": "4c6b03d100c141a39699a01dc973a63f",
+  "case_id": "policy-return-02",
+  "judge_model": "claude-haiku-5-5",
+  "rubric_hash": "782d992fa957",
+  "passed": true,
+  "reason": "The answer states the 30-day return window from the knowledge base and clearly says 45 days is past that window, satisfying the rubric. Its offer to check the order is an added step, not a fabricated fact.",
+  "input_tokens": 875,
+  "output_tokens": 117,
+  "cost_usd": 0.00146
+}

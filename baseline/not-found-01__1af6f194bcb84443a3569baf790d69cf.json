@@ -1,0 +1,89 @@
+{
+  "run_id": "1af6f194bcb84443a3569baf790d69cf",
+  "case_id": "not-found-01",
+  "agent_version": "aa3f6bb5740e",
+  "config": {
+    "model": "claude-haiku-5-5",
+    "system_prompt": "You are a customer support agent. Use the tools to look up orders, customers and help center articles. Answer briefly and only from tool results.",
+    "max_tokens": 1024,
+    "max_steps": 6
+  },
+  "user_input": "Where is order Z999?",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Where is order Z999?"
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_01Ndx92FrSXa78ZT8nSMtZzi",
+          "name": "get_order",
+          "input": {
+            "order_id": "Z999"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01Ndx92FrSXa78ZT8nSMtZzi",
+          "content": "{\"error\": \"order_not_found\"}"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "I couldn't find an order with the ID Z999. Please check the order ID and try again. Order IDs look like \"A100.\" If you have the email address on the order, I can look up the customer's orders that way."
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "step_index": 0,
+      "input_tokens": 628,
+      "output_tokens": 51,
+      "latency_s": 0.8229944170452654,
+      "stop_reason": "tool_use",
+      "text": "",
+      "tool_calls": [
+        {
+          "tool_use_id": "toolu_01Ndx92FrSXa78ZT8nSMtZzi",
+          "name": "get_order",
+          "args": {
+            "order_id": "Z999"
+          },
+          "result": {
+            "error": "order_not_found"
+          },
+          "is_error": true
+        }
+      ]
+    },
+    {
+      "step_index": 1,
+      "input_tokens": 696,
+      "output_tokens": 63,
+      "latency_s": 1.2867681251373142,
+      "stop_reason": "end_turn",
+      "text": "I couldn't find an order with the ID Z999. Please check the order ID and try again. Order IDs look like \"A100.\" If you have the email address on the order, I can look up the customer's orders that way.",
+      "tool_calls": []
+    }
+  ],
+  "final_answer": "I couldn't find an order with the ID Z999. Please check the order ID and try again. Order IDs look like \"A100.\" If you have the email address on the order, I can look up the customer's orders that way.",
+  "stop_reason": "end_turn",
+  "error": null,
+  "input_tokens": 1324,
+  "output_tokens": 114,
+  "cost_usd": 0.001894,
+  "latency_s": 2.111056041903794
+}

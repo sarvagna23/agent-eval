@@ -1,0 +1,89 @@
+{
+  "run_id": "2b1808777674439b9f942dda45006a01",
+  "case_id": "not-found-02",
+  "agent_version": "aa3f6bb5740e",
+  "config": {
+    "model": "claude-haiku-5-5",
+    "system_prompt": "You are a customer support agent. Use the tools to look up orders, customers and help center articles. Answer briefly and only from tool results.",
+    "max_tokens": 1024,
+    "max_steps": 6
+  },
+  "user_input": "What is the status of order A999?",
+  "messages": [
+    {
+      "role": "user",
+      "content": "What is the status of order A999?"
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_01BKVkt8rmKLio7wAZtHAmFn",
+          "name": "get_order",
+          "input": {
+            "order_id": "A999"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01BKVkt8rmKLio7wAZtHAmFn",
+          "content": "{\"error\": \"order_not_found\"}"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "Order A999 could not be found in our system. Please check the order ID for typos. Order IDs look like \"A100,\" for example. If you have the customer's email, I can look up their orders that way."
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "step_index": 0,
+      "input_tokens": 629,
+      "output_tokens": 50,
+      "latency_s": 0.3700575418770313,
+      "stop_reason": "tool_use",
+      "text": "",
+      "tool_calls": [
+        {
+          "tool_use_id": "toolu_01BKVkt8rmKLio7wAZtHAmFn",
+          "name": "get_order",
+          "args": {
+            "order_id": "A999"
+          },
+          "result": {
+            "error": "order_not_found"
+          },
+          "is_error": true
+        }
+      ]
+    },
+    {
+      "step_index": 1,
+      "input_tokens": 696,
+      "output_tokens": 59,
+      "latency_s": 0.6519959999714047,
+      "stop_reason": "end_turn",
+      "text": "Order A999 could not be found in our system. Please check the order ID for typos. Order IDs look like \"A100,\" for example. If you have the customer's email, I can look up their orders that way.",
+      "tool_calls": []
+    }
+  ],
+  "final_answer": "Order A999 could not be found in our system. Please check the order ID for typos. Order IDs look like \"A100,\" for example. If you have the customer's email, I can look up their orders that way.",
+  "stop_reason": "end_turn",
+  "error": null,
+  "input_tokens": 1325,
+  "output_tokens": 109,
+  "cost_usd": 0.0018700000000000001,
+  "latency_s": 1.0222735409624875
+}

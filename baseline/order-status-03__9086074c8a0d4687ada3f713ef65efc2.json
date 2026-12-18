@@ -1,0 +1,92 @@
+{
+  "run_id": "9086074c8a0d4687ada3f713ef65efc2",
+  "case_id": "order-status-03",
+  "agent_version": "aa3f6bb5740e",
+  "config": {
+    "model": "claude-haiku-5-5",
+    "system_prompt": "You are a customer support agent. Use the tools to look up orders, customers and help center articles. Answer briefly and only from tool results.",
+    "max_tokens": 1024,
+    "max_steps": 6
+  },
+  "user_input": "Is order A101 still on its way?",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Is order A101 still on its way?"
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_01FxJTyfX8NvQf85nEbAUWa4",
+          "name": "get_order",
+          "input": {
+            "order_id": "A101"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01FxJTyfX8NvQf85nEbAUWa4",
+          "content": "{\"order_id\": \"A101\", \"customer_email\": \"bob@example.com\", \"status\": \"refunded\", \"total\": 20.0}"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "Order A101 is no longer on its way. It has been refunded, and the order total was $20.00."
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "step_index": 0,
+      "input_tokens": 631,
+      "output_tokens": 50,
+      "latency_s": 0.6706867499742657,
+      "stop_reason": "tool_use",
+      "text": "",
+      "tool_calls": [
+        {
+          "tool_use_id": "toolu_01FxJTyfX8NvQf85nEbAUWa4",
+          "name": "get_order",
+          "args": {
+            "order_id": "A101"
+          },
+          "result": {
+            "order_id": "A101",
+            "customer_email": "bob@example.com",
+            "status": "refunded",
+            "total": 20.0
+          },
+          "is_error": false
+        }
+      ]
+    },
+    {
+      "step_index": 1,
+      "input_tokens": 726,
+      "output_tokens": 32,
+      "latency_s": 0.5633939588442445,
+      "stop_reason": "end_turn",
+      "text": "Order A101 is no longer on its way. It has been refunded, and the order total was $20.00.",
+      "tool_calls": []
+    }
+  ],
+  "final_answer": "Order A101 is no longer on its way. It has been refunded, and the order total was $20.00.",
+  "stop_reason": "end_turn",
+  "error": null,
+  "input_tokens": 1357,
+  "output_tokens": 82,
+  "cost_usd": 0.001767,
+  "latency_s": 1.2342647081241012
+}

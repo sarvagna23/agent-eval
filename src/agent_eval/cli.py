@@ -10,6 +10,7 @@ from agent_eval.models import AgentConfig, RunTrace
 from agent_eval.replay import replay
 from agent_eval.runner import run_suite
 from agent_eval.trace_io import load_traces, load_verdicts
+from agent_eval.gate import evaluate_gate, render_markdown
 
 app = typer.Typer(help="Agent evaluation and regression testing harness.")
 
@@ -145,3 +146,31 @@ def compare(
         typer.echo(f"\nwarning: cases in only one folder were skipped: {result.skipped_cases}")
     if len(result.baseline_versions) > 1 or len(result.candidate_versions) > 1:
         typer.echo("\nwarning: a folder contains traces from more than one agent version")
+
+@app.command()
+def gate(
+    baseline: Path = typer.Option(..., help="Folder of baseline traces, for example baseline"),
+    candidate: Path = typer.Option(..., help="Folder of candidate traces"),
+    cases: Path = typer.Option(Path("cases/support.yaml"), help="YAML file with test cases"),
+    alpha: float = typer.Option(0.05, help="Significance level for the pass-rate drop"),
+    max_cost_increase: float = typer.Option(20.0, help="Largest allowed average cost increase, in percent"),
+    report: Path | None = typer.Option(None, help="Write the markdown report to this file"),
+):
+    """Compare candidate to baseline and exit with code 1 if the gate fails. Makes no API calls."""
+    case_list = load_cases(cases)
+    baseline_scores = replay(case_list, load_traces(baseline), load_verdicts(baseline))
+    candidate_scores = replay(case_list, load_traces(candidate), load_verdicts(candidate))
+    comparison = compare_scores(baseline_scores, candidate_scores)
+
+    result = evaluate_gate(comparison, alpha=alpha, max_cost_increase_pct=max_cost_increase)
+
+    # Write the report first, so it exists even when the gate fails
+    if report is not None:
+        report.write_text(render_markdown(comparison, result))
+
+    typer.echo(f"gate: {'PASSED' if result.passed else 'FAILED'}")
+    for reason in result.reasons:
+        typer.echo(f"  - {reason}")
+
+    if not result.passed:
+        raise typer.Exit(code=1)

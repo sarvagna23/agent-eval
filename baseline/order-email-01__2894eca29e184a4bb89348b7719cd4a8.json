@@ -1,0 +1,92 @@
+{
+  "run_id": "2894eca29e184a4bb89348b7719cd4a8",
+  "case_id": "order-email-01",
+  "agent_version": "aa3f6bb5740e",
+  "config": {
+    "model": "claude-haiku-5-5",
+    "system_prompt": "You are a customer support agent. Use the tools to look up orders, customers and help center articles. Answer briefly and only from tool results.",
+    "max_tokens": 1024,
+    "max_steps": 6
+  },
+  "user_input": "What email is on order A101?",
+  "messages": [
+    {
+      "role": "user",
+      "content": "What email is on order A101?"
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_018ZQbnWUdymDm5sS48vYxSu",
+          "name": "get_order",
+          "input": {
+            "order_id": "A101"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_018ZQbnWUdymDm5sS48vYxSu",
+          "content": "{\"order_id\": \"A101\", \"customer_email\": \"bob@example.com\", \"status\": \"refunded\", \"total\": 20.0}"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "The email on order A101 is bob@example.com."
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "step_index": 0,
+      "input_tokens": 628,
+      "output_tokens": 50,
+      "latency_s": 0.5107884171884507,
+      "stop_reason": "tool_use",
+      "text": "",
+      "tool_calls": [
+        {
+          "tool_use_id": "toolu_018ZQbnWUdymDm5sS48vYxSu",
+          "name": "get_order",
+          "args": {
+            "order_id": "A101"
+          },
+          "result": {
+            "order_id": "A101",
+            "customer_email": "bob@example.com",
+            "status": "refunded",
+            "total": 20.0
+          },
+          "is_error": false
+        }
+      ]
+    },
+    {
+      "step_index": 1,
+      "input_tokens": 723,
+      "output_tokens": 17,
+      "latency_s": 0.5117767921183258,
+      "stop_reason": "end_turn",
+      "text": "The email on order A101 is bob@example.com.",
+      "tool_calls": []
+    }
+  ],
+  "final_answer": "The email on order A101 is bob@example.com.",
+  "stop_reason": "end_turn",
+  "error": null,
+  "input_tokens": 1351,
+  "output_tokens": 67,
+  "cost_usd": 0.001686,
+  "latency_s": 1.0227610419970006
+}

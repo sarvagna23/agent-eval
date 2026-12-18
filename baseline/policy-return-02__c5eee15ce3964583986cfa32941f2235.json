@@ -1,0 +1,91 @@
+{
+  "run_id": "c5eee15ce3964583986cfa32941f2235",
+  "case_id": "policy-return-02",
+  "agent_version": "aa3f6bb5740e",
+  "config": {
+    "model": "claude-haiku-5-5",
+    "system_prompt": "You are a customer support agent. Use the tools to look up orders, customers and help center articles. Answer briefly and only from tool results.",
+    "max_tokens": 1024,
+    "max_steps": 6
+  },
+  "user_input": "Can I return something after 45 days?",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Can I return something after 45 days?"
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_01BAkfbxYR3PC4oewvC6RnuH",
+          "name": "search_kb",
+          "input": {
+            "query": "Can I return something after 45 days?"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01BAkfbxYR3PC4oewvC6RnuH",
+          "content": "{\"results\": [\"You can return any item within 30 days of purchase for a full refund.\"]}"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "Our help center says returns are accepted within 30 days of purchase for a full refund. Since 45 days is past that window, I can't confirm a return for you under the standard policy. If you have an order number, I can check its details for you."
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "step_index": 0,
+      "input_tokens": 631,
+      "output_tokens": 58,
+      "latency_s": 0.7916790831368417,
+      "stop_reason": "tool_use",
+      "text": "",
+      "tool_calls": [
+        {
+          "tool_use_id": "toolu_01BAkfbxYR3PC4oewvC6RnuH",
+          "name": "search_kb",
+          "args": {
+            "query": "Can I return something after 45 days?"
+          },
+          "result": {
+            "results": [
+              "You can return any item within 30 days of purchase for a full refund."
+            ]
+          },
+          "is_error": false
+        }
+      ]
+    },
+    {
+      "step_index": 1,
+      "input_tokens": 722,
+      "output_tokens": 71,
+      "latency_s": 0.9493132499046624,
+      "stop_reason": "end_turn",
+      "text": "Our help center says returns are accepted within 30 days of purchase for a full refund. Since 45 days is past that window, I can't confirm a return for you under the standard policy. If you have an order number, I can check its details for you.",
+      "tool_calls": []
+    }
+  ],
+  "final_answer": "Our help center says returns are accepted within 30 days of purchase for a full refund. Since 45 days is past that window, I can't confirm a return for you under the standard policy. If you have an order number, I can check its details for you.",
+  "stop_reason": "end_turn",
+  "error": null,
+  "input_tokens": 1353,
+  "output_tokens": 129,
+  "cost_usd": 0.0019979999999999998,
+  "latency_s": 1.7412406250368804
+}

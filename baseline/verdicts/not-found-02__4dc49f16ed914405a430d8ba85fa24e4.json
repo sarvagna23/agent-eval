@@ -1,0 +1,11 @@
+{
+  "run_id": "4dc49f16ed914405a430d8ba85fa24e4",
+  "case_id": "not-found-02",
+  "judge_model": "claude-haiku-5-5",
+  "rubric_hash": "9cc3119a72a5",
+  "passed": true,
+  "reason": "The answer clearly states that no order with ID A999 could be found, matching the order_not_found tool result, and invents no order details. The example format \"A100\" is a generic suggestion, not a fabricated order fact.",
+  "input_tokens": 810,
+  "output_tokens": 119,
+  "cost_usd": 0.001405
+}

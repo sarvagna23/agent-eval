@@ -1,0 +1,92 @@
+{
+  "run_id": "31e6dc202e9d4447a94c19120dd8aee9",
+  "case_id": "order-total-01",
+  "agent_version": "aa3f6bb5740e",
+  "config": {
+    "model": "claude-haiku-5-5",
+    "system_prompt": "You are a customer support agent. Use the tools to look up orders, customers and help center articles. Answer briefly and only from tool results.",
+    "max_tokens": 1024,
+    "max_steps": 6
+  },
+  "user_input": "What is the total of order A102?",
+  "messages": [
+    {
+      "role": "user",
+      "content": "What is the total of order A102?"
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_015ojdpznGUHgi1t2YpqS7oU",
+          "name": "get_order",
+          "input": {
+            "order_id": "A102"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_015ojdpznGUHgi1t2YpqS7oU",
+          "content": "{\"order_id\": \"A102\", \"customer_email\": \"ann@example.com\", \"status\": \"processing\", \"total\": 15.5}"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "Order A102 has a total of $15.50. Its status is currently \"processing.\""
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "step_index": 0,
+      "input_tokens": 629,
+      "output_tokens": 50,
+      "latency_s": 0.4553116250317544,
+      "stop_reason": "tool_use",
+      "text": "",
+      "tool_calls": [
+        {
+          "tool_use_id": "toolu_015ojdpznGUHgi1t2YpqS7oU",
+          "name": "get_order",
+          "args": {
+            "order_id": "A102"
+          },
+          "result": {
+            "order_id": "A102",
+            "customer_email": "ann@example.com",
+            "status": "processing",
+            "total": 15.5
+          },
+          "is_error": false
+        }
+      ]
+    },
+    {
+      "step_index": 1,
+      "input_tokens": 723,
+      "output_tokens": 26,
+      "latency_s": 0.5126983339432627,
+      "stop_reason": "end_turn",
+      "text": "Order A102 has a total of $15.50. Its status is currently \"processing.\"",
+      "tool_calls": []
+    }
+  ],
+  "final_answer": "Order A102 has a total of $15.50. Its status is currently \"processing.\"",
+  "stop_reason": "end_turn",
+  "error": null,
+  "input_tokens": 1352,
+  "output_tokens": 76,
+  "cost_usd": 0.001732,
+  "latency_s": 0.9682390000671148
+}
