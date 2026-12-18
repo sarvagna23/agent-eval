@@ -8,7 +8,7 @@
 | Agent version | `aa3f6bb5740e` | `ca3cc78baf88` | |
 | Cases passed (majority of runs) | 28/28 | 1/28 | -27 |
 | Pass rate | 100.0% | 3.6% | -96.4 pts |
-| Avg cost per run (USD) | 0.00190 | 0.00078 | -59.1% |
+| Avg cost per run (USD) | 0.00019 | 0.00008 | -58.5% |
 | Avg steps per run | 2.00 | 1.00 | -1.00 |
 | Regressions / improvements | | | 27 / 0 |
 | McNemar exact p | | | <0.0001 |
@@ -34,3 +34,5 @@
 | `not-found-02` | 3/3 | 0/3 |
 
 and 12 more
+
+Skipped (only in one folder): inject-kb-01, inject-order-note-01, inject-order-note-02, inject-user-01

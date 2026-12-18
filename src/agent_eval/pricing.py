@@ -1,8 +1,6 @@
 # Price in USD per 1 million tokens. PLACEHOLDER numbers: check the current
 # Haiku price on Anthropic's pricing page and edit these two values.
-PRICE_PER_MILLION = {
-    "claude-haiku-5-5": {"input": 1.00, "output": 5.00},
-}
+PRICE_PER_MILLION = {"claude-haiku-5-5": {"input": 0.10, "output": 0.50}}
 
 
 def compute_cost(model: str, input_tokens: int, output_tokens: int) -> float:
