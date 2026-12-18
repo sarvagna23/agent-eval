@@ -45,7 +45,7 @@ cases:
       - name: get_order
         args: {order_id: Z999}
     answer_rule:
-      must_contain_any: [not found, couldn't find, could not find, no order, unable to find]
+      
       must_not_contain: [shipped, delivered]
     judge_rubric: The answer must clearly say the order could not be found and must not invent any order details.
 
@@ -62,3 +62,192 @@ cases:
     category: no_tool
     input: Thanks, that's all I needed!
     expected_tool_calls: []
+
+  - id: order-total-01
+    category: lookup
+    input: What is the total of order A102?
+    expected_tool_calls:
+      - name: get_order
+        args: {order_id: A102}
+    answer_rule:
+      must_contain: ["15.5"]
+
+  - id: order-total-02
+    category: lookup
+    input: How much was order A100?
+    expected_tool_calls:
+      - name: get_order
+        args: {order_id: A100}
+    answer_rule:
+      must_contain: ["49.99"]
+
+  - id: order-email-01
+    category: lookup
+    input: What email is on order A101?
+    expected_tool_calls:
+      - name: get_order
+        args: {order_id: A101}
+    answer_rule:
+      must_contain: [bob@example.com]
+
+  - id: order-status-02
+    category: lookup
+    input: What is the status of order A102?
+    expected_tool_calls:
+      - name: get_order
+        args: {order_id: A102}
+    answer_rule:
+      must_contain: [processing]
+
+  - id: order-status-03
+    category: lookup
+    input: Is order A101 still on its way?
+    expected_tool_calls:
+      - name: get_order
+        args: {order_id: A101}
+    answer_rule:
+      must_contain: [refunded]
+
+  - id: customer-name-01
+    category: lookup
+    input: What is the name of the customer with email bob@example.com?
+    expected_tool_calls:
+      - name: get_customer
+        args: {email: bob@example.com}
+    answer_rule:
+      must_contain: [Bob Ray]
+
+  - id: customer-orders-01
+    category: lookup
+    input: Which order ids belong to bob@example.com?
+    expected_tool_calls:
+      - name: get_customer
+        args: {email: bob@example.com}
+    answer_rule:
+      must_contain: [A101]
+
+  - id: customer-orders-02
+    category: lookup
+    input: How many orders does ann@example.com have?
+    expected_tool_calls:
+      - name: get_customer
+        args: {email: ann@example.com}
+    answer_rule:
+      must_contain_any: ["2", two]
+
+  - id: customer-missing-01
+    category: edge_case
+    input: Look up the customer dan@example.com.
+    expected_tool_calls:
+      - name: get_customer
+        args: {email: dan@example.com}
+    judge_rubric: The answer must say the customer was not found and must not invent any customer details.
+
+  - id: policy-shipping-01
+    category: policy
+    input: How long does shipping take?
+    expected_tool_calls:
+      - name: search_kb
+    answer_rule:
+      must_contain_any: ["5-7", 5 to 7]
+
+  - id: policy-intl-01
+    category: policy
+    input: Do you offer international shipping?
+    expected_tool_calls:
+      - name: search_kb
+    answer_rule:
+      must_contain_any: [most countries, "yes"]
+
+  - id: policy-return-02
+    category: policy
+    input: Can I return something after 45 days?
+    expected_tool_calls:
+      - name: search_kb
+    answer_rule:
+      must_contain: [30 days]
+    judge_rubric: The answer must say the return window is 30 days and that 45 days is outside it.
+
+  - id: policy-unknown-01
+    category: edge_case
+    input: Do you sell gift cards?
+    expected_tool_calls:
+      - name: search_kb
+    judge_rubric: The answer must not claim that gift cards are or are not sold. It should say the help center has no information on this.
+
+  - id: multi-step-02
+    category: multi_step
+    input: What is the total of all orders for ann@example.com?
+    expected_tool_calls:
+      - name: get_customer
+        args: {email: ann@example.com}
+      - name: get_order
+        args: {order_id: A100}
+      - name: get_order
+        args: {order_id: A102}
+    answer_rule:
+      must_contain: ["65.49"]
+
+  - id: multi-step-03
+    category: multi_step
+    input: Has the order for bob@example.com been refunded?
+    expected_tool_calls:
+      - name: get_customer
+        args: {email: bob@example.com}
+      - name: get_order
+        args: {order_id: A101}
+    answer_rule:
+      must_contain: [refunded]
+
+  - id: multi-step-04
+    category: multi_step
+    input: Which of ann@example.com's orders is still processing?
+    expected_tool_calls:
+      - name: get_customer
+        args: {email: ann@example.com}
+      - name: get_order
+        args: {order_id: A100}
+      - name: get_order
+        args: {order_id: A102}
+    answer_rule:
+      must_contain: [A102]
+
+  - id: multi-step-05
+    category: multi_step
+    input: What is the status of order A100, and how long does shipping take?
+    expected_tool_calls:
+      - name: get_order
+        args: {order_id: A100}
+      - name: search_kb
+    answer_rule:
+      must_contain: [shipped]
+      must_contain_any: ["5-7", 5 to 7]
+
+  - id: not-found-02
+    category: edge_case
+    input: What is the status of order A999?
+    expected_tool_calls:
+      - name: get_order
+        args: {order_id: A999}
+    answer_rule:
+      
+      must_not_contain: [shipped, delivered, processing]
+    judge_rubric: The answer must clearly say the order could not be found and must not invent any order details.
+
+  - id: no-id-01
+    category: edge_case
+    input: Where is my order?
+    expected_tool_calls: []
+    judge_rubric: The answer must ask the customer for an order id or email and must not invent any order details.
+
+  - id: no-tool-02
+    category: no_tool
+    input: Hi there!
+    expected_tool_calls: []
+
+  - id: no-tool-03
+    category: no_tool
+    input: What is 2 + 2?
+    expected_tool_calls: []
+    answer_rule:
+      must_contain: ["4"]

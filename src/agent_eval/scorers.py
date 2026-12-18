@@ -80,28 +80,34 @@ def score_tool_calls(case: EvalCase, trace: RunTrace) -> Score:
 
 
 # ---------- Scorer 2: final answer (rules only for now) ----------
+def normalize_text(text: str) -> str:
+    """Lowercase, and treat en/em dashes and curly apostrophes like their plain versions."""
+    text = text.lower()
+    for dash in ("\u2013", "\u2014"):
+        text = text.replace(dash, "-")
+    return text.replace("\u2019", "'")
 
 def score_answer_rules(case: EvalCase, trace: RunTrace) -> Score:
-    """Check the final answer against the case's rules. All checks ignore case."""
+    """Check the final answer against the case's rules. Matching ignores case, dash style and apostrophe style."""
     # A run that was cut off or crashed has no trustworthy answer
     if trace.stop_reason != "end_turn":
         return Score(name="answer", passed=False, detail=f"run ended with {trace.stop_reason}")
 
-    answer = trace.final_answer.lower()
+    answer = normalize_text(trace.final_answer)
     rule = case.answer_rule
     problems = []
 
     for phrase in rule.must_contain:
-        if phrase.lower() not in answer:
+        if normalize_text(phrase) not in answer:
             problems.append(f"missing '{phrase}'")
 
     if rule.must_contain_any:
-        found_any = any(phrase.lower() in answer for phrase in rule.must_contain_any)
+        found_any = any(normalize_text(phrase) in answer for phrase in rule.must_contain_any)
         if not found_any:
             problems.append(f"none of {rule.must_contain_any} found")
 
     for phrase in rule.must_not_contain:
-        if phrase.lower() in answer:
+        if normalize_text(phrase) in answer:
             problems.append(f"contains forbidden '{phrase}'")
 
     return Score(name="answer", passed=not problems, detail="; ".join(problems))

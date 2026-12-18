@@ -4,10 +4,11 @@ import anthropic
 import typer
 
 from agent_eval.cases import load_cases
-from agent_eval.models import AgentConfig, RunTrace
-from agent_eval.runner import run_suite
+from agent_eval.compare import compare_scores
 from agent_eval.judge import JUDGE_MODEL, judge_traces
-from agent_eval.scorers import score_traces
+from agent_eval.models import AgentConfig, RunTrace
+from agent_eval.replay import replay
+from agent_eval.runner import run_suite
 from agent_eval.trace_io import load_traces, load_verdicts
 
 app = typer.Typer(help="Agent evaluation and regression testing harness.")
@@ -24,6 +25,7 @@ def run(
     cases: Path = typer.Option(Path("cases/support.yaml"), help="YAML file with test cases"),
     runs: int = typer.Option(3, help="Runs per case"),
     only: str | None = typer.Option(None, help="Run only this case id (cheap debugging)"),
+    max_tokens: int | None = typer.Option(None, help="Override max_tokens, for building a candidate"),
 ):
     """Run the agent on every test case and save the traces."""
     all_cases = load_cases(cases)
@@ -38,11 +40,14 @@ def run(
             f"stop={trace.stop_reason:<10} cost=${trace.cost_usd:.5f}"
         )
 
+    config = AgentConfig(max_tokens=max_tokens) if max_tokens else AgentConfig()
+
     client = anthropic.Anthropic()
-    traces = run_suite(client, AgentConfig(), all_cases, runs, out, on_trace=show_progress)
+    traces = run_suite(client, config, all_cases, runs, out, on_trace=show_progress)
 
     total_cost = sum(trace.cost_usd for trace in traces)
     typer.echo(f"\n{len(traces)} runs saved to {out}  total cost=${total_cost:.4f}")
+
 
 @app.command()
 def score(
@@ -51,7 +56,7 @@ def score(
 ):
     """Score saved traces. Makes no API calls."""
     case_list = load_cases(cases)
-    scores = score_traces(case_list, load_traces(traces), load_verdicts(traces))
+    scores = replay(case_list, load_traces(traces), load_verdicts(traces))
 
     for case in case_list:
         case_scores = [item for item in scores if item.case_id == case.id]
@@ -75,6 +80,7 @@ def score(
     total_passed = sum(1 for item in scores if item.passed)
     typer.echo(f"\noverall: {total_passed}/{len(scores)} runs passed")
 
+
 @app.command()
 def judge(
     traces: Path = typer.Option(..., help="Folder of saved traces, for example traces/baseline"),
@@ -96,3 +102,46 @@ def judge(
 
     judge_cost = sum(verdict.cost_usd for verdict in new_verdicts)
     typer.echo(f"\n{len(new_verdicts)} new verdicts  judge cost=${judge_cost:.5f}")
+
+
+@app.command()
+def compare(
+    baseline: Path = typer.Option(..., help="Folder of baseline traces"),
+    candidate: Path = typer.Option(..., help="Folder of candidate traces"),
+    cases: Path = typer.Option(Path("cases/support.yaml"), help="YAML file with test cases"),
+):
+    """Compare two trace folders. Makes no API calls."""
+    case_list = load_cases(cases)
+    baseline_scores = replay(case_list, load_traces(baseline), load_verdicts(baseline))
+    candidate_scores = replay(case_list, load_traces(candidate), load_verdicts(candidate))
+    result = compare_scores(baseline_scores, candidate_scores)
+
+    total = len(result.cases)
+    baseline_passed = sum(1 for case in result.cases if case.baseline_pass)
+    candidate_passed = sum(1 for case in result.cases if case.candidate_pass)
+
+    typer.echo(
+        f"baseline   {', '.join(result.baseline_versions)}  cases passed {baseline_passed}/{total}  "
+        f"avg cost ${result.baseline_avg_cost:.5f}  avg steps {result.baseline_avg_steps:.2f}"
+    )
+    typer.echo(
+        f"candidate  {', '.join(result.candidate_versions)}  cases passed {candidate_passed}/{total}  "
+        f"avg cost ${result.candidate_avg_cost:.5f}  avg steps {result.candidate_avg_steps:.2f}"
+    )
+    typer.echo(
+        f"\nregressions={result.regressions}  improvements={result.improvements}  "
+        f"McNemar exact p={result.p_value:.4f}"
+    )
+    typer.echo(f"cost change: {result.cost_change_pct:+.1f}%")
+
+    for case in result.cases:
+        if case.status != "same":
+            typer.echo(
+                f"  {case.status:<9} {case.case_id}  "
+                f"({case.baseline_passes}/{case.baseline_runs} -> {case.candidate_passes}/{case.candidate_runs})"
+            )
+
+    if result.skipped_cases:
+        typer.echo(f"\nwarning: cases in only one folder were skipped: {result.skipped_cases}")
+    if len(result.baseline_versions) > 1 or len(result.candidate_versions) > 1:
+        typer.echo("\nwarning: a folder contains traces from more than one agent version")

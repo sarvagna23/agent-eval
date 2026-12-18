@@ -106,6 +106,14 @@ def test_answer_truncated_run_fails():
     assert not score.passed
     assert "max_tokens" in score.detail
 
+def test_answer_ignores_dash_and_apostrophe_style():
+    case = make_case(rule=AnswerRule(
+        must_contain=["5-7 business days"],
+        must_contain_any=["couldn't find"],
+    ))
+    answer = "Shipping takes 5\u20137 business days. We couldn\u2019t find it."
+    assert score_answer(case, make_run(final_answer=answer)).passed
+
 
 # ----- steps -----
 
